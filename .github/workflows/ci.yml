@@ -1,20 +1,28 @@
-name: "first_worflow"
+name:"second_workflow"
 
 on:
   push:
     branches:
       - main
-
+      - develop
+    paths-ignore:
+      - 'docs/**'
+  
   pull_request:
+    types:
+      - opened
+      - synchronize
     branches:
       - main
-
+    paths-ignore:
+      - 'docs/**'
+  
   workflow_dispatch:
 
 jobs:
-  test:
-    runs-on: Ubuntu-latest
-
+  build:
+    runs-on: ubuntu-latest
+    
     steps:
-      - name: Print message
-        run: echo "Running CI Pipeline"
+      - name: Build Applications
+        run:  echo "Building Application"
