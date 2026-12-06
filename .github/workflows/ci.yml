@@ -2,11 +2,13 @@ name: Workflow three
 
 on:
   push:
-    - main
-    - develop
+    branches:
+      - main
+      - develop
 
   pull_request:
-    - main
+    branches:
+      - main
 
   workflow_dispatch:
 
