@@ -1,4 +1,4 @@
-name: workflow_three
+name: Workflow three
 
 on:
   push:
