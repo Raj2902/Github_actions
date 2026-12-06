@@ -1,0 +1,17 @@
+name: "first_worflow"
+
+on:
+  push:
+    branch: main
+
+  pull:
+    branch: main
+
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: Ubuntu-latest
+
+    name: print
+    run: echo "Running CI Pipeline"
