@@ -1,28 +1,34 @@
-name: "second_workflow"
+name: workflow_three
 
 on:
   push:
-    branches:
-      - main
-      - develop
-    paths-ignore:
-      - "docs/**"
+    - main
+    - develop
 
   pull_request:
-    types:
-      - opened
-      - synchronize
-    branches:
-      - main
-    paths-ignore:
-      - "docs/**"
+    - main
 
   workflow_dispatch:
 
 jobs:
-  build:
+  lint:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Build Applications
+      - name: lint-job
+        run: echo "Running Lint"
+
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: test-job
+        run: echo "Running Tests"
+
+  build:
+    needs: [lint, test]
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: build-job
         run: echo "Building Application"
