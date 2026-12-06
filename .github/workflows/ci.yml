@@ -1,4 +1,4 @@
-name:"second_workflow"
+name: "second_workflow"
 
 on:
   push:
@@ -6,8 +6,8 @@ on:
       - main
       - develop
     paths-ignore:
-      - 'docs/**'
-  
+      - "docs/**"
+
   pull_request:
     types:
       - opened
@@ -15,14 +15,14 @@ on:
     branches:
       - main
     paths-ignore:
-      - 'docs/**'
-  
+      - "docs/**"
+
   workflow_dispatch:
 
 jobs:
   build:
     runs-on: ubuntu-latest
-    
+
     steps:
       - name: Build Applications
-        run:  echo "Building Application"
+        run: echo "Building Application"
