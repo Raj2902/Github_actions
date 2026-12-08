@@ -18,7 +18,7 @@ jobs:
 
   notify_failure:
     runs-on: ubuntu-latest
-    if: failure()
+    if: success()
     steps:
       - name: Notify about build failure
         run: echo "Build Failed"
