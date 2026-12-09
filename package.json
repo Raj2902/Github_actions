@@ -1,0 +1,24 @@
+{
+  "name": "git_actions",
+  "version": "1.0.0",
+  "description": "Github actions",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "echo \"The test script is working fine\""
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Raj2902/Github_actions.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Raj2902/Github_actions/issues"
+  },
+  "homepage": "https://github.com/Raj2902/Github_actions#readme"
+}
