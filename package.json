@@ -7,7 +7,9 @@
     "doc": "docs"
   },
   "scripts": {
-    "test": "echo \"The test script is working fine\""
+    "test": "echo \"The test script is working fine\"",
+    "ci": "npm install",
+    "compatibility": "echo \"Compaitibility are runing\""
   },
   "repository": {
     "type": "git",

@@ -1,4 +1,4 @@
-name: Workflow five
+name: Worflow Six
 
 on:
   push:
@@ -6,20 +6,29 @@ on:
       - main
 
 concurrency:
-  group: "ci-${{github.ref}}"
+  group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Testing
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run unit tests
         run: npm test
 
-      - name: Checking Compatibility
+      - name: Run compatibility tests
         run: npm run compatibility
         continue-on-error: true
